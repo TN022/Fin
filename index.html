@@ -17,8 +17,10 @@
         <h1>FinPrep</h1>
       </div>
       <div class="header-actions">
-        <button id="exportBtn" class="btn-icon" title="Exportar Backup JSON">Exportar</button>
-        <button id="themeToggle" class="btn-icon" title="Alternar Tema">Tema</button>
+        <button id="statementBtn" class="btn-icon btn-accent-outline" type="button" title="Abrir Extrato do Mês">Extrato do Mês</button>
+        <button id="exportPdfBtn" class="btn-icon" type="button" title="Exportar PDF do Mês">PDF</button>
+        <button id="exportBtn" class="btn-icon" type="button" title="Exportar Backup JSON">JSON</button>
+        <button id="themeToggle" class="btn-icon" type="button" title="Alternar Tema">Tema</button>
       </div>
     </header>
 
@@ -61,8 +63,8 @@
         </div>
 
         <div class="field">
-          <label for="date">Data</label>
-          <input type="date" id="date" required />
+          <label for="date">Data (Nativa)</label>
+          <input type="date" id="date" readonly required />
         </div>
 
         <div class="field field-full">
@@ -80,16 +82,94 @@
     <section class="panel">
       <div class="list-header">
         <h2>Histórico</h2>
-        <select id="filterType">
-          <option value="all">Todos</option>
-          <option value="income">Apenas Entradas</option>
-          <option value="expense">Apenas Saídas</option>
-        </select>
+        <div class="filters-row">
+          <input type="month" id="historyMonth" aria-label="Filtrar mês do histórico" />
+          <select id="filterType" aria-label="Filtrar tipo">
+            <option value="all">Todos</option>
+            <option value="income">Apenas Entradas</option>
+            <option value="expense">Apenas Saídas</option>
+          </select>
+        </div>
       </div>
       <ul id="transactionList" class="transaction-list"></ul>
       <p id="emptyState" class="empty-state">Nenhum lançamento registrado ainda.</p>
     </section>
   </div>
+
+  <!-- Modal / Gaveta de Extrato do Mês -->
+  <div id="statementModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="statementTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="statementTitle">Extrato do Mês</h2>
+          <p id="statementSubtitle" class="modal-subtitle">Gastos e entradas em colunas separadas</p>
+        </div>
+        <div class="modal-controls">
+          <input type="month" id="statementMonth" aria-label="Selecionar mês do extrato" />
+          <button id="modalPdfBtn" class="btn-primary btn-sm" type="button">Exportar PDF</button>
+          <button id="closeStatementBtn" class="btn-icon" type="button" aria-label="Fechar extrato">✕</button>
+        </div>
+      </div>
+
+      <div class="statement-columns">
+        <div class="statement-col expense-col">
+          <div class="col-header">
+            <h3>Gastos (Saídas)</h3>
+            <span id="stmtExpenseCount" class="col-badge">0</span>
+          </div>
+          <div class="table-wrap">
+            <table class="stmt-table">
+              <thead>
+                <tr>
+                  <th>Dia</th>
+                  <th>Categoria / Descrição</th>
+                  <th class="num">Valor</th>
+                </tr>
+              </thead>
+              <tbody id="stmtExpenseBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="statement-col income-col">
+          <div class="col-header">
+            <h3>Entradas (Receitas)</h3>
+            <span id="stmtIncomeCount" class="col-badge">0</span>
+          </div>
+          <div class="table-wrap">
+            <table class="stmt-table">
+              <thead>
+                <tr>
+                  <th>Dia</th>
+                  <th>Categoria / Descrição</th>
+                  <th class="num">Valor</th>
+                </tr>
+              </thead>
+              <tbody id="stmtIncomeBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="statement-totals">
+        <div class="total-box">
+          <span>Total de Gastos</span>
+          <strong id="stmtTotalExpense" class="negative">R$ 0,00</strong>
+        </div>
+        <div class="total-box">
+          <span>Total de Entradas</span>
+          <strong id="stmtTotalIncome" class="positive">R$ 0,00</strong>
+        </div>
+        <div class="total-box total-balance">
+          <span>Balanço (Entradas − Gastos)</span>
+          <strong id="stmtTotalBalance">R$ 0,00</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Área dedicada para impressão / exportação em PDF nativo -->
+  <div id="printSheet" class="print-sheet" aria-hidden="true"></div>
 
   <script src="app.js"></script>
 </body>
