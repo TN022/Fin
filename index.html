@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinPrep — Controle Financeiro</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#DC2626" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <span class="brand-badge">FP</span>
+        <h1>FinPrep</h1>
+      </div>
+      <div class="header-actions">
+        <button id="exportBtn" class="btn-icon" title="Exportar Backup JSON">Exportar</button>
+        <button id="themeToggle" class="btn-icon" title="Alternar Tema">Tema</button>
+      </div>
+    </header>
+
+    <!-- Cards de Resumo -->
+    <section class="summary-grid">
+      <div class="card">
+        <span class="label">Saldo Atual</span>
+        <strong id="balanceDisplay" class="value">R$ 0,00</strong>
+      </div>
+      <div class="card">
+        <span class="label">Entradas</span>
+        <strong id="incomeDisplay" class="value positive">R$ 0,00</strong>
+      </div>
+      <div class="card">
+        <span class="label">Saídas</span>
+        <strong id="expenseDisplay" class="value negative">R$ 0,00</strong>
+      </div>
+    </section>
+
+    <!-- Formulário de Lançamento -->
+    <section class="panel">
+      <h2>Novo Lançamento</h2>
+      <form id="transactionForm" class="form-grid">
+        <div class="field">
+          <label for="type">Tipo</label>
+          <select id="type" required>
+            <option value="expense">Saída (Gasto)</option>
+            <option value="income">Entrada (Receita)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="amount">Valor (R$)</label>
+          <input type="number" id="amount" step="0.01" min="0.01" placeholder="0,00" required />
+        </div>
+
+        <div class="field">
+          <label for="category">Categoria</label>
+          <select id="category" required></select>
+        </div>
+
+        <div class="field">
+          <label for="date">Data</label>
+          <input type="date" id="date" required />
+        </div>
+
+        <div class="field field-full">
+          <label for="description">Descrição</label>
+          <input type="text" id="description" placeholder="Ex: Salário, Extra, Mercado, Manutenção..." required />
+        </div>
+
+        <div class="field field-full">
+          <button type="submit" class="btn-primary">Registrar Lançamento</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Histórico -->
+    <section class="panel">
+      <div class="list-header">
+        <h2>Histórico</h2>
+        <select id="filterType">
+          <option value="all">Todos</option>
+          <option value="income">Apenas Entradas</option>
+          <option value="expense">Apenas Saídas</option>
+        </select>
+      </div>
+      <ul id="transactionList" class="transaction-list"></ul>
+      <p id="emptyState" class="empty-state">Nenhum lançamento registrado ainda.</p>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
